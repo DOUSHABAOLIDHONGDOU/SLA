@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sla-micl"
+version = "0.2.0"
+description = "Sample-and-Layer Adaptive Acceleration (SLA) for Multimodal In-Context Learning"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "Pillow>=9.5",
+  "torch>=2.1",
+  "transformers>=4.49",
+]
+
+[project.optional-dependencies]
+rices = [
+  "ijson>=3.2",
+  "open-clip-torch>=2.20",
+]
+dev = [
+  "pytest>=7.4",
+  "ruff>=0.4",
+]
+
+[project.scripts]
+sla-eval = "evaluation.evaluate:main"
+sla-sharded-eval = "evaluation.run_sharded_eval:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100

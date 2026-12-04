@@ -1,0 +1,55 @@
+method: sla
+
+models:
+  llava_next:
+    name: LLaVA-NeXT-8B
+    hf_repo: llava-hf/llama3-llava-next-8b-hf
+    tau: 0.02
+    support_image_size: 336
+  qwen3vl:
+    name: Qwen3-VL-8B-Instruct
+    hf_repo: Qwen/Qwen3-VL-8B-Instruct
+    tau: 0.015
+
+datasets:
+  ok_vqa:
+    display_name: OK-VQA
+    task_type: vqa
+    max_new_tokens: 12
+  textvqa:
+    display_name: TextVQA
+    task_type: vqa
+    max_new_tokens: 12
+  vizwiz:
+    display_name: VizWiz
+    task_type: vqa
+    max_new_tokens: 12
+  gqa:
+    display_name: GQA
+    task_type: vqa
+    max_new_tokens: 8
+  mmstar:
+    display_name: MMStar
+    task_type: multiple_choice
+    max_new_tokens: 8
+  mme_realworld:
+    display_name: MME-RW
+    task_type: multiple_choice
+    max_new_tokens: 8
+
+routing:
+  uncertainty_metric: predictive_entropy
+  uncertainty_tokens: 5
+  fast_shots: 0
+  slow_shots: 4
+  support_strategy: random
+  support_pool_source: eval_excluding_query
+
+pruning:
+  keep_ratio: 0.60
+  pruning_layers: [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25]
+  selection: semantic_top
+  query_tokens: 30
+  score_temperature: 0.07
+  redundancy_midpoint: 0.5
+  redundancy_scale: 5.0

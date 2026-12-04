@@ -1,0 +1,75 @@
+# Python bytecode, test caches, and local environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.venv/
+venv/
+env/
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Editors and operating-system metadata
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Credentials and machine-local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.netrc
+.git-credentials
+SERVER_CONNECTIONS.md
+.codex/
+.claude/
+.agents/
+
+# Datasets, model assets, papers, and generated experiment artifacts
+/data/
+/datasets/
+/models/
+/weights/
+/checkpoints/
+/outputs/
+/experiments/
+/paper/
+/results/
+/runs/
+/logs/
+/wandb/
+**/results/
+**/runs/
+**/logs/
+*.pdf
+
+# Large model and archive formats
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.tar
+*.tar.gz
+*.tgz
+*.zip
